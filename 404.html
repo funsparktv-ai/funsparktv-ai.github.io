@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found</title>
+  <meta name="robots" content="noindex" />
+  <script>
+    // Old links used lowercase /tambola/; the site lives at /Tambola/. Send them there, keeping the rest of the path.
+    var p = location.pathname;
+    if (/^\/tambola(\/|$)/i.test(p) && p.indexOf('/Tambola') !== 0) {
+      location.replace('/Tambola' + p.slice('/tambola'.length) + location.search + location.hash);
+    }
+  </script>
+</head>
+<body style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1rem;">
+  <h1>Page not found</h1>
+  <p>Looking for Tambola Caller? It's at <a href="/Tambola/">funsparktv-ai.github.io/Tambola</a>.</p>
+</body>
+</html>
