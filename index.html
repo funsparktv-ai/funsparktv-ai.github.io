@@ -1,306 +1,518 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Design pass by unslop, created by Damir Sokolovsky (@heydamir), CC BY 4.0 -->
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            background: #2c3e50;
-            color: #ecf0f1;
-            overflow-x: hidden;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FunSparkTV</title>
+<meta name="description" content="FunSparkTV makes Roblox and anime edits on YouTube, and builds Discord bots and apps between uploads">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // set the theme before paint so there is no flash
+  (function () {
+    var t = localStorage.getItem("fs-theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<style>
+  :root {
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --sans: "Geist", system-ui, sans-serif;
+    --mono: "Geist Mono", ui-monospace, monospace;
+  }
+  [data-theme="dark"] {
+    --page: #0b0d14; --card: #11141c; --raised: #1a1e28; --deep: #07080d;
+    --t1: #eef0f5; --t2: #a3a9b8; --t3: #7a8296;
+    --line: rgba(238, 240, 245, 0.08); --line2: rgba(238, 240, 245, 0.14);
+    --spark: #ffb81c; --spark-ink: #ffc94d; --on-spark: #160a04;
+    --btn: #eef0f5; --on-btn: #0b0d14;
+    --shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.6);
+  }
+  [data-theme="light"] {
+    --page: #f6f6f3; --card: #ffffff; --raised: #efefeb; --deep: #e9e9e4;
+    --t1: #14161c; --t2: #4f5563; --t3: #6b7280;
+    --line: rgba(20, 22, 28, 0.08); --line2: rgba(20, 22, 28, 0.14);
+    --spark: #ffb81c; --spark-ink: #a16207; --on-spark: #160a04;
+    --btn: #14161c; --on-btn: #f6f6f3;
+    --shadow: 0 16px 32px -20px rgba(20, 22, 28, 0.25);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--page); color: var(--t1); font: 400 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { min-height: 100vh; transition: background-color .4s var(--ease), color .4s var(--ease); background: var(--page); }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .muted { color: var(--t3); }
+  .sec { color: var(--t2); }
+  :focus-visible { outline: 2px solid var(--spark); outline-offset: 2px; border-radius: 8px; }
+  svg.i { width: 16px; height: 16px; stroke: currentColor; stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-        header {
-            background: #34495e;
-            color: #ecf0f1;
-            padding: 20px 0;
-            text-align: center;
-            animation: fadeIn 1s ease-in-out;
-        }
+  /* nav */
+  header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 86%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; gap: 24px; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
+  .logo img { width: 28px; height: 28px; border-radius: 50%; background: var(--raised); }
+  .links { display: flex; gap: 4px; margin-left: 8px; }
+  .links a { padding: 6px 10px; border-radius: 8px; color: var(--t2); font-size: 14px; transition: color .2s, background-color .2s; }
+  .links a:hover { color: var(--t1); background: var(--raised); }
+  .nav .end { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 
-        header h1 {
-            margin: 0;
-            font-size: 2.5em;
-        }
+  /* buttons that squish */
+  .btn { --bg: var(--raised); --fg: var(--t1); display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 500 14px/1 var(--sans); cursor: pointer; white-space: nowrap; transition: transform .35s var(--spring), background-color .2s, border-color .2s; -webkit-tap-highlight-color: transparent; user-select: none; }
+  .btn:hover { border-color: var(--line2); }
+  .btn:active, .btn.squish { transform: scale(0.93, 0.88); transition-duration: .08s; }
+  .btn.primary { --bg: var(--spark); --fg: var(--on-spark); border-color: transparent; }
+  .btn.primary:hover { --bg: color-mix(in srgb, var(--spark) 90%, white); }
+  .btn.ink { --bg: var(--btn); --fg: var(--on-btn); border-color: transparent; }
+  .btn.ghost { --bg: transparent; }
+  .btn.sm { height: 36px; padding: 0 12px; }
+  .btn.icon { width: 36px; padding: 0; }
 
-        nav {
-            background: #2980b9;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
+  /* theme toggle: sun becomes moon */
+  .theme svg { width: 18px; height: 18px; overflow: visible; }
+  .theme .core { transition: r .5s var(--ease); fill: currentColor; }
+  .theme .bite { transition: cx .5s var(--ease), cy .5s var(--ease); }
+  .theme .rays { transform-origin: 12px 12px; transition: transform .5s var(--ease), opacity .3s var(--ease); stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+  .theme svg > g.body { transform-origin: 12px 12px; transition: transform .6s var(--ease); }
+  [data-theme="dark"] .theme .core { r: 9px; }
+  [data-theme="dark"] .theme .bite { cx: 17px; cy: 7px; }
+  [data-theme="dark"] .theme .rays { transform: rotate(-60deg) scale(0.4); opacity: 0; }
+  [data-theme="dark"] .theme svg > g.body { transform: rotate(-30deg); }
+  [data-theme="light"] .theme .core { r: 5px; }
+  [data-theme="light"] .theme .bite { cx: 30px; cy: -6px; }
+  [data-theme="light"] .theme .rays { transform: rotate(0) scale(1); opacity: 1; }
 
-        nav ul {
-            list-style-type: none;
-            margin: 0;
-            padding: 0;
-            text-align: center;
-        }
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; min-height: calc(100vh - 64px); padding: 48px 0 64px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--t2); font-size: 14px; margin-bottom: 20px; }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--spark); }
+  h1 { font-size: clamp(40px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 500; max-width: 13ch; }
+  h1 span { color: var(--t3); }
+  .lede { margin-top: 20px; font-size: 18px; color: var(--t2); max-width: 46ch; }
+  .actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .collabs { margin-top: 40px; font-size: 14px; color: var(--t3); }
+  .collabs b { color: var(--t2); font-weight: 500; }
 
-        nav ul li {
-            display: inline;
-        }
+  /* channel card with the goal ring (the moment) */
+  .chan { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: var(--shadow); }
+  .chan-top { display: flex; align-items: center; gap: 12px; }
+  .chan-top img { width: 48px; height: 48px; border-radius: 50%; background: var(--raised); }
+  .chan-top .name { font-weight: 500; }
+  .chan-top .handle { font-size: 13px; color: var(--t3); }
+  .ringbox { display: grid; place-items: center; margin: 28px 0 24px; position: relative; }
+  .ring { width: min(280px, 70vw); height: auto; overflow: visible; }
+  .ring .track { stroke: var(--raised); }
+  .ring .fill { stroke: var(--spark); stroke-linecap: round; transition: stroke-dashoffset 2.2s var(--ease), filter 1s var(--ease); transform: rotate(-90deg); transform-origin: 50% 50%; }
+  .ring .ticks line { stroke: var(--line2); }
+  .ring.glow .fill { filter: drop-shadow(0 0 6px var(--spark)) drop-shadow(0 0 18px color-mix(in srgb, var(--spark) 60%, transparent)); animation: breathe 3.2s ease-in-out 1s infinite; }
+  @keyframes breathe { 50% { filter: drop-shadow(0 0 3px var(--spark)) drop-shadow(0 0 10px color-mix(in srgb, var(--spark) 40%, transparent)); } }
+  .ring-label { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .ring-label .big { font-size: 44px; letter-spacing: -0.03em; font-weight: 500; line-height: 1; }
+  .ring-label .of { margin-top: 8px; font-size: 13px; color: var(--t3); }
+  .chan-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); padding-top: 20px; gap: 12px; }
+  .chan-stats .v { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
+  .chan-stats .k { font-size: 13px; color: var(--t3); }
 
-        nav ul li a {
-            display: inline-block;
-            padding: 15px 20px;
-            text-decoration: none;
-            color: #ecf0f1;
-            transition: background 0.3s;
-        }
+  /* slot machine digits */
+  .slot { display: inline-flex; overflow: hidden; height: 1.1em; line-height: 1.1em; vertical-align: bottom; font-variant-numeric: tabular-nums; }
+  .slot .col { display: flex; flex-direction: column; transition: transform 1.6s var(--ease); }
+  .slot .col span { height: 1.1em; line-height: 1.1em; flex: none; }
+  .slot .fix { display: inline-block; height: 1.1em; }
 
-        nav ul li a:hover {
-            background: #3498db;
-        }
+  /* sections */
+  section.block { padding: 96px 0; border-top: 1px solid var(--line); }
+  .head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  h2 { font-size: 32px; line-height: 1.15; letter-spacing: -0.025em; font-weight: 500; }
+  .head p { color: var(--t2); margin-top: 8px; max-width: 52ch; }
 
-        .container {
-            padding: 20px;
-            animation: fadeIn 1s ease-in-out;
-        }
+  /* top shorts list that drops one row at a time */
+  .shorts { list-style: none; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; }
+  .shorts li { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 16px; padding: 0 20px; height: 64px; border-top: 1px solid var(--line); opacity: 0; transform: translateY(-24px); }
+  .shorts li:first-child { border-top: 0; }
+  .shorts.drop li { animation: drop .6s var(--spring) forwards; animation-delay: calc(var(--n) * 140ms); }
+  @keyframes drop { 0% { opacity: 0; transform: translateY(-24px); } 100% { opacity: 1; transform: none; } }
+  .shorts .rank { font-family: var(--mono); color: var(--t3); font-size: 13px; }
+  .shorts .t { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shorts .t small { display: block; font-weight: 400; font-size: 13px; color: var(--t3); }
+  .shorts .views { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 14px; }
+  .bar { width: 120px; height: 4px; border-radius: 2px; background: var(--raised); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--t3); border-radius: 2px; transition: width 1.2s var(--ease) .3s; }
+  .shorts.drop .bar i { width: var(--w); }
+  .shorts li:first-child .bar i { background: var(--spark); }
 
-        .about, .skills, .projects, .contact {
-            margin: 20px 0;
-            opacity: 0;
-            animation: slideIn 1s ease-in-out forwards;
-        }
+  /* projects grid with rhythm */
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .card { grid-column: span 2; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; transition: border-color .2s, transform .35s var(--ease); }
+  .card:hover { border-color: var(--line2); transform: translateY(-2px); }
+  .card.wide { grid-column: span 4; }
+  .card.half { grid-column: span 3; }
+  .kind { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--t3); }
+  .card h3 { margin-top: 16px; font-size: 20px; font-weight: 500; letter-spacing: -0.015em; }
+  .card p { margin-top: 8px; color: var(--t2); font-size: 15px; }
+  .card .figs { display: flex; gap: 24px; margin-top: auto; padding-top: 24px; }
+  .card .figs .v { font-size: 24px; font-weight: 500; letter-spacing: -0.02em; }
+  .card .figs .k { font-size: 13px; color: var(--t3); }
+  .card .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--t3); }
+  .card .foot a { display: inline-flex; align-items: center; gap: 6px; color: var(--t2); }
+  .card .foot a:hover { color: var(--t1); }
+  .stack { font-family: var(--mono); font-size: 12px; color: var(--t3); }
 
-        .about {
-            animation-delay: 0.5s;
-        }
+  /* reels studio (secondary) */
+  .studio { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
+  .studio img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: var(--raised); }
+  .steps { list-style: none; padding: 0; margin-top: 24px; display: grid; gap: 12px; }
+  .steps li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: baseline; color: var(--t2); }
+  .steps .n { font-family: var(--mono); font-size: 13px; color: var(--t3); }
 
-        .skills {
-            animation-delay: 1s;
-        }
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--t3); font-size: 14px; }
+  footer .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  footer a:hover { color: var(--t1); }
 
-        .projects {
-            animation-delay: 1.5s;
-        }
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 
-        .contact {
-            animation-delay: 2s;
-        }
-
-        h2 {
-            margin-top: 0;
-            border-bottom: 2px solid #ecf0f1;
-            padding-bottom: 10px;
-            position: relative;
-            animation: fadeIn 2s ease-in-out;
-        }
-
-        h2::before {
-            content: "";
-            position: absolute;
-            width: 50px;
-            height: 3px;
-            bottom: -5px;
-            left: 0;
-            background: #e74c3c;
-        }
-
-        .skills ul {
-            list-style-type: none;
-            padding: 0;
-        }
-
-        .skills ul li {
-            background: #34495e;
-            margin: 5px 0;
-            padding: 10px;
-            border-radius: 5px;
-            transition: transform 0.3s;
-            animation: fadeIn 2s ease-in-out;
-        }
-
-        .skills ul li:hover {
-            transform: translateY(-5px);
-            background: #3b5998;
-        }
-
-        .projects .project {
-            background: #34495e;
-            padding: 20px;
-            margin: 10px 0;
-            border-radius: 5px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            transition: box-shadow 0.3s, transform 0.3s;
-            animation: slideIn 2s ease-in-out;
-            cursor: pointer;
-        }
-
-        .projects .project:hover {
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            transform: translateY(-5px);
-            background: #3b5998;
-        }
-
-        .projects .project h3 {
-            margin-top: 0;
-        }
-
-        .contact form {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .contact form input, .contact form textarea {
-            margin: 10px 0;
-            padding: 10px;
-            font-size: 16px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            transition: border-color 0.3s, background-color 0.3s;
-            animation: fadeIn 2s ease-in-out;
-        }
-
-        .contact form input:focus, .contact form textarea:focus {
-            border-color: #2980b9;
-            outline: none;
-            background-color: #34495e;
-            color: #ecf0f1;
-        }
-
-        .contact form button {
-            padding: 10px;
-            background: #e74c3c;
-            color: #ecf0f1;
-            border: none;
-            cursor: pointer;
-            transition: background 0.3s;
-            border-radius: 5px;
-            animation: fadeIn 2s ease-in-out;
-        }
-
-        .contact form button:hover {
-            background: #c0392b;
-        }
-
-        .contact-details {
-            margin-top: 20px;
-            animation: fadeIn 2s ease-in-out;
-        }
-
-        .contact-details p {
-            margin: 5px 0;
-        }
-
-        footer {
-            background: #34495e;
-            color: #ecf0f1;
-            text-align: center;
-            padding: 10px 0;
-            animation: fadeIn 2s ease-in-out;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateY(20px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-    </style>
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 40px; gap: 40px; }
+    .grid { grid-template-columns: 1fr 1fr; }
+    .card, .card.wide, .card.half { grid-column: span 2; }
+    .studio { grid-template-columns: 1fr; }
+    .studio img { max-width: 200px; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 20px; }
+    .links { display: none; }
+    .nav .end .sub-label { display: none; }
+    h1 { font-size: 40px; }
+    .lede { font-size: 16px; }
+    section.block { padding: 64px 0; }
+    h2 { font-size: 26px; }
+    .head { flex-direction: column; align-items: start; }
+    .bar { display: none; }
+    .shorts li { grid-template-columns: 28px 1fr auto; padding: 0 16px; }
+    .chan-stats .v { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <h1>My Portfolio</h1>
-    </header>
-    <nav>
-        <ul>
-            <li><a href="#about">About Me</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49 49 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49 49 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+  <symbol id="i-twitch" viewBox="0 0 24 24"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2m16 0h2m-7-1v2m-6-2v2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M17 3v18M3 7.5h4m-4 9h4m10-9h4m-4 9h4M3 12h18"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M6 11h4M8 9v4m7-1h.01M18 10h.01"/><path d="M17.3 5H6.7a4 4 0 0 0-4 3.6L2 14.8A3 3 0 0 0 5 18c1 0 1.9-.5 2.4-1.3L9 15h6l1.6 1.7A3 3 0 0 0 19 18a3 3 0 0 0 3-3.2l-.7-6.2A4 4 0 0 0 17.3 5"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><img src="assets/logo.webp" alt="">FunSparkTV</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#shorts">Shorts</a>
+      <a href="#projects">Projects</a>
+      <a href="#reels">Reels studio</a>
     </nav>
-    <div class="container">
-        <section id="about" class="about">
-            <h2>About Me</h2>
-            <p>Hello! I'm a Python developer who has created a popular bot named GUY. I'm also skilled in HTML, CSS, JavaScript, and Python.</p>
-        </section>
-        <section id="skills" class="skills">
-            <h2>Skills</h2>
-            <ul>
-                <li>Python</li>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>JavaScript</li>
-            </ul>
-        </section>
-        <section id="projects" class="projects">
-            <h2>Projects</h2>
-            <div class="project" onclick="window.location.href='https://discordapp.com/users/1221440545197396119'">
-                <h3>GUY Bot</h3>
-                <p>A popular bot that automates various tasks and provides useful functionalities. Built with Python.</p>
-            </div>
-            <div class="project" onclick="window.location.href='https://adthoughtsglobal.github.io/Nova-OS/'">
-                <h3>Nova-OS (Developer)</h3>
-                <p>I am a developer of Nova-OS. Check it out here! It's fully client-side and made with my friends! Dark Dot, Felix, and Me! FunSparkTV</p>
-            </div>
-            <div class="project" onclick="window.location.href='WIP'">
-                <h3>Custom AI</h3>
-                <p>I am working on an AI that works by searching for answers online. It is fully made with Python.</p>
-            </div>
-            <div class="project" onclick="window.location.href='https://github.com/funsparktv-ai/nova-chess'">
-                <h3>Nova-Chess</h3>
-                <p>An App made for NovaOS. Made with Html, Css and JS</p>
-            </div>
-            <div class="project" onclick="window.location.href='https://github.com/WebFunSparkTV/NovaGames'">
-                <h3>NovaGames</h3>
-                <p>Yet another app for NovaOS built with HTML, CSS and JS!</p>
-            </div>
-            <div class="project" onclick="window.location.href='https://github.com/funsparktv-ai/funsparktv-ai'">
-                <h3>Portfolio Website</h3>
-                <p>This portfolio website showcasing my skills and projects. Built with HTML, CSS, and JavaScript.</p>
-            </div>
-            <div class="project" onclick="window.location.href='https://github.com/funsparktv-ai/My-Projects'">
-                <h3>My-Projects</h3>
-                <p>Smaller Projects! Click me to see the GIT. Or click the below to view!</p>
-                <div class="project" onclick="window.location.href='https://github.com/funsparktv-ai/My-Projects/blob/main/To%20Do%20List.py'">
-                    <h3>To Do List!</h3>
-                    <p>A To Do List, made in Normal Python. Click To view!</p>
-                </div>
-                <div class="project" onclick="window.location.href='https://github.com/funsparktv-ai/My-Projects/blob/main/Diary.py'">
-                    <h3>Diary!</h3>
-                    <p>A simple diary, made in python! Click To view!</p>
-                </div>
-                <div class="project" onclick="window.location.href='https://github.com/funsparktv-ai/My-Projects/blob/main/password-generator.py'">
-                    <h3>Password Generator!</h3>
-                    <p>A simple Password generator, made in python! Click To view!</p>
-                </div>
-                <div class="project" onclick="window.location.href='https://github.com/funsparktv-ai/My-Projects/blob/main/Horrorgame.py'">
-                    <h3>HorrorGame!</h3>
-                    <p>A simple HorrorGame, made in python! Click To view!</p>
-                </div>
-            </div>
-        </section>
-        <section id="contact" class="contact">
-            <h2>Contact</h2>
-            <div class="contact-details">
-                <p>Email: <a href="mailto:fun.spark.tv.namish@gmail.com" style="color: #ecf0f1; text-decoration: underline;">fun.spark.tv.namish@gmail.com</a></p>
-                <p>Discord: <a href="https://discordapp.com/users/907299092957380698" style="color: #ecf0f1; text-decoration: underline;">FunSparkTV</a></p>
-                <p>To contact me on Discord, send me a friend request or message directly.</p>
-            </div>
-        </section>
+    <div class="end">
+      <button class="btn ghost icon theme" id="theme" aria-label="Switch to light mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="moon-mask"><rect x="-10" y="-10" width="44" height="44" fill="white"/><circle class="bite" r="7" cx="17" cy="7" fill="black"/></mask>
+          <g class="body">
+            <circle class="core" cx="12" cy="12" r="9" mask="url(#moon-mask)"/>
+            <g class="rays"><path d="M12 1.5v2M12 20.5v2M1.5 12h2M20.5 12h2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M4.6 19.4 6 18M18 6l1.4-1.4"/></g>
+          </g>
+        </svg>
+      </button>
+      <a class="btn primary sm" data-confetti href="https://www.youtube.com/@funsparktv?sub_confirmation=1" target="_blank" rel="noopener"><svg class="i"><use href="#i-yt"/></svg><span class="sub-label">Subscribe</span></a>
     </div>
-    <footer>
-        <p>&copy; 2024 My Portfolio. All rights reserved.</p>
-    </footer>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <div class="eyebrow"><span class="live"></span>Fun Spark TV on YouTube</div>
+      <h1>Roblox edits, anime flows <span>and the bots I build between uploads</span></h1>
+      <p class="lede">I make Azure Latch and Squid Game edits on YouTube and stream on Twitch. Off camera I build Discord bots, Android apps and the tools that make my reels.</p>
+      <div class="actions">
+        <a class="btn primary" data-confetti href="https://www.youtube.com/@funsparktv?sub_confirmation=1" target="_blank" rel="noopener"><svg class="i"><use href="#i-yt"/></svg>Subscribe on YouTube</a>
+        <a class="btn" href="https://www.twitch.tv/funsparktv" target="_blank" rel="noopener"><svg class="i"><use href="#i-twitch"/></svg>Watch on Twitch</a>
+      </div>
+      <p class="collabs">Collabs with <b>ZacThunder</b> and <b>FunRants</b></p>
+    </div>
+
+    <aside class="chan" aria-label="Channel progress">
+      <div class="chan-top">
+        <img src="assets/logo.webp" alt="Fun Spark TV channel logo">
+        <div><div class="name">Fun Spark TV</div><div class="handle mono">@funsparktv</div></div>
+        <a class="btn sm" style="margin-left:auto" href="https://www.youtube.com/@funsparktv" target="_blank" rel="noopener">Visit<svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="ringbox">
+        <svg class="ring" id="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <g class="ticks" id="ticks"></g>
+          <circle class="track" cx="100" cy="100" r="84" fill="none" stroke-width="10"/>
+          <circle class="fill" id="ringfill" cx="100" cy="100" r="84" fill="none" stroke-width="10"/>
+        </svg>
+        <div class="ring-label">
+          <div class="big mono"><span data-roll="1.31" data-suffix="K">0</span></div>
+          <div class="of">subscribers of the 10K goal</div>
+        </div>
+      </div>
+      <div class="chan-stats">
+        <div><div class="v mono" data-roll="242">0</div><div class="k">Videos</div></div>
+        <div><div class="v mono"><span data-roll="20" data-suffix="K">0</span></div><div class="k">Best short views</div></div>
+        <div><div class="v mono"><span data-roll="13.1" data-suffix="%">0</span></div><div class="k">Of the goal</div></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="block" id="shorts">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>What people watch most</h2><p>Music-driven character edits carry the channel. These are the top shorts by views.</p></div>
+        <a class="btn" href="https://www.youtube.com/@funsparktv/shorts" target="_blank" rel="noopener">All shorts<svg class="i"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ol class="shorts" id="shortlist">
+        <li style="--n:0"><span class="rank">01</span><span class="t">Your not special<small>Squid Game edit</small></span><span class="views"><span class="bar"><i style="--w:100%"></i></span>20K</span></li>
+        <li style="--n:1"><span class="rank">02</span><span class="t">Sae flow, Sae vs Rin<small>Roblox Azure Latch edit</small></span><span class="views"><span class="bar"><i style="--w:95%"></i></span>19K</span></li>
+        <li style="--n:2"><span class="rank">03</span><span class="t">Minecraft automatic door<small>Minecraft build</small></span><span class="views"><span class="bar"><i style="--w:75%"></i></span>15K</span></li>
+        <li style="--n:3"><span class="rank">04</span><span class="t">Squid Game edits<small>Series of shorts</small></span><span class="views"><span class="bar"><i style="--w:50%"></i></span>10K+</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>Things I've built</h2><p>Discord bots for the communities I play in, apps for my family and tools for my own channel.</p></div>
+      </div>
+      <div class="grid">
+        <article class="card wide">
+          <div class="kind"><svg class="i"><use href="#i-bot"/></svg>Discord bot</div>
+          <h3>LarpScrims Bot</h3>
+          <p>Runs the LarpScrims competitive server: scrim hosting and rosters, Elo ratings with rating cards, a coin economy with shop, quests and duels, staff moderation tools and a Claude helper for game questions.</p>
+          <div class="figs">
+            <div><div class="v mono" data-roll="109">0</div><div class="k">Commands</div></div>
+            <div><div class="v mono" data-roll="45">0</div><div class="k">Database tables</div></div>
+            <div><div class="v mono" data-roll="36">0</div><div class="k">Test files</div></div>
+          </div>
+          <div class="foot"><span class="stack">Python · discord.py · Pillow · Claude</span><a href="https://discord.gg/larpscrims" target="_blank" rel="noopener">Join the server<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="card">
+          <div class="kind"><svg class="i"><use href="#i-bot"/></svg>Discord bot</div>
+          <h3>Claude server bot</h3>
+          <p>Manage a Discord server in plain English. Every change is shown for approval first and can be undone with one command.</p>
+          <div class="figs"><div><div class="v mono" data-roll="90">0</div><div class="k">Tests</div></div><div><div class="v mono" data-roll="3">0</div><div class="k">Claude models</div></div></div>
+          <div class="foot"><span class="stack">Python · Claude API · SQLite</span></div>
+        </article>
+
+        <article class="card half">
+          <div class="kind"><svg class="i"><use href="#i-bot"/></svg>Discord bot</div>
+          <h3>Drifty</h3>
+          <p>A chatbot with a personality that remembers servers and people, plus murder mystery, roast battles, music and a voice soundboard.</p>
+          <div class="figs"><div><div class="v mono" data-roll="152">0</div><div class="k">Commands</div></div><div><div class="v mono" data-roll="5">0</div><div class="k">Cogs</div></div></div>
+          <div class="foot"><span class="stack">Python · Gemini · Groq</span></div>
+        </article>
+        <article class="card half">
+          <div class="kind"><svg class="i"><use href="#i-gamepad"/></svg>Discord game</div>
+          <h3>Survive 5 nights at LarpScrims</h3>
+          <p>A co-op survival game: a team holds out from 12 AM to 6 AM against bot admins, sharing one power meter, with a soundtrack in voice chat.</p>
+          <div class="figs"><div><div class="v mono" data-roll="58">0</div><div class="k">Tests</div></div><div><div class="v mono" data-roll="5">0</div><div class="k">Nights</div></div></div>
+          <div class="foot"><span class="stack">Python · discord.py · FFmpeg</span></div>
+        </article>
+
+        <article class="card">
+          <div class="kind"><svg class="i"><use href="#i-phone"/></svg>Android app</div>
+          <h3>Tambola Caller</h3>
+          <p>A number caller for family Tambola nights, with the full board, auto calling and voice calls in English or Hindi.</p>
+          <div class="figs"><div><div class="v mono" data-roll="90">0</div><div class="k">Numbers</div></div><div><div class="v mono">v1.0.4</div><div class="k">Latest</div></div></div>
+          <div class="foot"><span class="stack">React Native · Expo</span><a href="https://funsparktv-ai.github.io/Tambola/" target="_blank" rel="noopener">Get it<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="card">
+          <div class="kind"><svg class="i"><use href="#i-phone"/></svg>Android app</div>
+          <h3>Jarvis</h3>
+          <p>My own voice assistant. It answers about photos, sorts important emails and rings like a call for reminders and subscriber milestones.</p>
+          <div class="figs"><div><div class="v mono" data-roll="20">0</div><div class="k">Test files</div></div></div>
+          <div class="foot"><span class="stack">React Native · Claude · Workers</span></div>
+        </article>
+        <article class="card">
+          <div class="kind"><svg class="i"><use href="#i-bot"/></svg>Discord bot</div>
+          <h3>Ace Attorney court bot</h3>
+          <p>Turns a chat argument into a courtroom scene video. Extended from an open-source bot with custom assets, a render menu and stats.</p>
+          <div class="figs"><div><div class="v mono" data-roll="1100">0</div><div class="k">Lines in main</div></div></div>
+          <div class="foot"><span class="stack">Python · objection engine</span></div>
+        </article>
+
+        <article class="card wide">
+          <div class="kind"><svg class="i"><use href="#i-grid"/></svg>Web app</div>
+          <h3>Business system for a distributor</h3>
+          <p>A full ERP for a real distribution business: sales to GST invoices, batch and expiry stock, accounts, payroll with geofenced attendance, and scheduled reports.</p>
+          <div class="figs">
+            <div><div class="v mono" data-roll="35">0</div><div class="k">Reports</div></div>
+            <div><div class="v mono" data-roll="72">0</div><div class="k">Migrations</div></div>
+            <div><div class="v mono" data-roll="339">0</div><div class="k">Commits</div></div>
+          </div>
+          <div class="foot"><span class="stack">FastAPI · PostgreSQL · SQLAlchemy</span><span>Client work, private</span></div>
+        </article>
+        <article class="card">
+          <div class="kind"><svg class="i"><use href="#i-film"/></svg>Video pipeline</div>
+          <h3>Chibi breakdown reels</h3>
+          <p>Writes, voices and renders anime character breakdowns each month, then posts the ones I approve.</p>
+          <div class="foot"><span class="stack">Remotion · Kokoro · SDXL</span><a href="#reels">See how<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="reels">
+    <div class="wrap">
+      <div class="studio">
+        <img src="assets/mascot.webp" alt="The chibi mascot used in the reels">
+        <div>
+          <div class="kind"><svg class="i"><use href="#i-film"/></svg>Side project</div>
+          <h2 style="margin-top:12px">Reels studio</h2>
+          <p class="sec" style="margin-top:8px;max-width:56ch">Short chibi breakdowns of anime characters, like how Isagi's metavision works. A batch is made each month and nothing posts until I approve it.</p>
+          <ol class="steps">
+            <li><span class="n">01</span>Script, voice and chibi art are made for each character</li>
+            <li><span class="n">02</span>Reels render at 1080×1920 with music and captions</li>
+            <li><span class="n">03</span>I approve or reject each one in a private review room</li>
+            <li><span class="n">04</span>Approved reels post to Instagram and YouTube Shorts</li>
+          </ol>
+          <div class="actions" style="margin-top:28px">
+            <a class="btn ink" href="review.html"><svg class="i"><use href="#i-lock"/></svg>Open review room</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>FunSparkTV · Goal 10K</span>
+    <nav aria-label="Links">
+      <a href="https://www.youtube.com/@funsparktv" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.twitch.tv/funsparktv" target="_blank" rel="noopener">Twitch</a>
+      <span>Discord <span class="mono">funsparktv</span></span>
+      <a href="https://github.com/funsparktv-ai" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* theme switch, sun becomes moon */
+const root = document.documentElement, tbtn = document.getElementById("theme");
+function syncThemeLabel() { tbtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode"); }
+syncThemeLabel();
+tbtn.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem("fs-theme", root.dataset.theme);
+  syncThemeLabel();
+});
+
+/* slot machine numbers */
+function buildSlot(el) {
+  const target = el.dataset.roll;
+  const shown = (Number(target) >= 1000 ? Number(target).toLocaleString("en-US") : target) + (el.dataset.suffix || "");
+  el.textContent = "";
+  el.classList.add("slot");
+  [...shown].forEach((ch, i) => {
+    if (!/\d/.test(ch)) { const s = document.createElement("span"); s.className = "fix"; s.textContent = ch; el.appendChild(s); return; }
+    const col = document.createElement("span"); col.className = "col";
+    const spins = 2 + i;                     // later digits spin longer, like reels stopping one by one
+    for (let r = 0; r < spins; r++) for (let d = 0; d < 10; d++) { const s = document.createElement("span"); s.textContent = d; col.appendChild(s); }
+    const last = document.createElement("span"); last.textContent = ch; col.appendChild(last);
+    col.dataset.steps = spins * 10;
+    col.style.transitionDuration = (1.2 + i * 0.25) + "s";
+    el.appendChild(col);
+  });
+  el.setAttribute("aria-label", shown);
+}
+function spin(el) {
+  el.querySelectorAll(".col").forEach(col => { col.style.transform = `translateY(-${col.lastChild.offsetTop - col.firstChild.offsetTop}px)`; });
+}
+const rolls = [...document.querySelectorAll("[data-roll]")];
+rolls.forEach(buildSlot);
+
+/* ring that fills and glows */
+const C = 2 * Math.PI * 84, fill = document.getElementById("ringfill"), ring = document.getElementById("ring");
+fill.style.strokeDasharray = C; fill.style.strokeDashoffset = C;
+const ticks = document.getElementById("ticks");
+for (let i = 0; i < 40; i++) {
+  const a = i / 40 * Math.PI * 2, r1 = 96, r2 = i % 10 === 0 ? 100 : 98.5;
+  const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+  l.setAttribute("x1", 100 + r1 * Math.sin(a)); l.setAttribute("y1", 100 - r1 * Math.cos(a));
+  l.setAttribute("x2", 100 + r2 * Math.sin(a)); l.setAttribute("y2", 100 - r2 * Math.cos(a));
+  ticks.appendChild(l);
+}
+function fillRing() {
+  fill.style.strokeDashoffset = C * (1 - 1310 / 10000);
+  setTimeout(() => ring.classList.add("glow"), reduce ? 0 : 2000);
+}
+
+/* start things when they scroll into view */
+const io = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  const t = e.target;
+  if (t.dataset.roll !== undefined) spin(t);
+  if (t.id === "shortlist") t.classList.add("drop");
+  if (t.id === "ring") fillRing();
+  io.unobserve(t);
+}), { threshold: 0.35 });
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  rolls.forEach(el => io.observe(el));
+  io.observe(document.getElementById("shortlist"));
+  io.observe(ring);
+}));
+
+/* squish on keyboard press too */
+document.querySelectorAll(".btn").forEach(b => {
+  b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { b.classList.add("squish"); setTimeout(() => b.classList.remove("squish"), 120); } });
+});
+
+/* confetti bursting out of the subscribe button */
+const cv = document.getElementById("confetti"), cx = cv.getContext("2d");
+let parts = [], raf = 0;
+function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+size(); addEventListener("resize", size);
+function burst(btn) {
+  if (reduce) return;
+  const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const s = getComputedStyle(root);
+  const colors = [s.getPropertyValue("--spark"), s.getPropertyValue("--t1"), "#4caf50", "#ff7a45", "#7aa2ff"];
+  for (let i = 0; i < 90; i++) {
+    const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3, v = 6 + Math.random() * 9;
+    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 5 + Math.random() * 5, h: 8 + Math.random() * 6,
+      rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: colors[i % colors.length].trim(), life: 0 });
+  }
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+function tick() {
+  const d = devicePixelRatio;
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts.forEach(p => {
+    p.life++; p.vy += 0.32; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    cx.save(); cx.globalAlpha = Math.max(0, 1 - p.life / 110); cx.translate(p.x * d, p.y * d); cx.rotate(p.rot);
+    cx.fillStyle = p.c; cx.fillRect(-p.w * d / 2, -p.h * d / 2, p.w * d, p.h * d * Math.abs(Math.cos(p.rot * 2)) + d); cx.restore();
+  });
+  parts = parts.filter(p => p.life < 110 && p.y < innerHeight + 40);
+  raf = parts.length ? requestAnimationFrame(tick) : (cx.clearRect(0, 0, cv.width, cv.height), 0);
+}
+document.querySelectorAll("[data-confetti]").forEach(b => b.addEventListener("click", () => burst(b)));
+</script>
 </body>
 </html>
