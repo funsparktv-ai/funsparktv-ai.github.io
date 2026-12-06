@@ -162,6 +162,16 @@
   .card .foot a:hover { color: var(--t1); }
   .stack { font-family: var(--mono); font-size: 12px; color: var(--t3); }
 
+
+  .card .foot .links2 { display: inline-flex; gap: 16px; }
+  .more { margin-top: 48px; }
+  .more h3 { font-size: 20px; font-weight: 500; letter-spacing: -0.015em; margin-bottom: 16px; }
+  .morelist { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; border-top: 1px solid var(--line); }
+  .morelist a { display: grid; grid-template-columns: 9.5rem 1fr auto; gap: 16px; align-items: center; height: 48px; border-bottom: 1px solid var(--line); font-size: 15px; transition: color .2s; }
+  .morelist a > span:first-child { font-weight: 500; }
+  .morelist a .sec { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .morelist a:hover > span:first-child { color: var(--spark-ink); }
+
   /* reels studio (secondary) */
   .studio { display: grid; grid-template-columns: 280px 1fr; gap: 40px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
   .studio img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; background: var(--raised); }
@@ -182,6 +192,7 @@
     .card, .card.wide, .card.half { grid-column: span 2; }
     .studio { grid-template-columns: 1fr; }
     .studio img { max-width: 200px; }
+    .morelist { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 20px; }
@@ -195,6 +206,9 @@
     .bar { display: none; }
     .shorts li { grid-template-columns: 28px 1fr auto; padding: 0 16px; }
     .chan-stats .v { font-size: 18px; }
+    .morelist a { grid-template-columns: 1fr auto; height: auto; padding: 12px 0; gap: 4px 16px; }
+    .morelist a .sec { grid-column: 1; grid-row: 2; font-size: 13px; }
+    .morelist a .mono { grid-row: 1 / 3; grid-column: 2; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
@@ -300,13 +314,13 @@
         <article class="card wide">
           <div class="kind"><svg class="i"><use href="#i-bot"/></svg>Discord bot</div>
           <h3>LarpScrims Bot</h3>
-          <p>Runs the LarpScrims competitive server: scrim hosting and rosters, Elo ratings with rating cards, a coin economy with shop, quests and duels, staff moderation tools and a Claude helper for game questions.</p>
+          <p>Runs the LarpScrims competitive server: scrim hosting and rosters, Elo ratings with rating cards, a coin economy with shop, quests and duels, staff moderation tools and a Claude helper for game questions. It also feeds a live leaderboard site and a mod application form.</p>
           <div class="figs">
             <div><div class="v mono" data-roll="109">0</div><div class="k">Commands</div></div>
             <div><div class="v mono" data-roll="45">0</div><div class="k">Database tables</div></div>
             <div><div class="v mono" data-roll="36">0</div><div class="k">Test files</div></div>
           </div>
-          <div class="foot"><span class="stack">Python · discord.py · Pillow · Claude</span><a href="https://discord.gg/larpscrims" target="_blank" rel="noopener">Join the server<svg class="i"><use href="#i-arrow"/></svg></a></div>
+          <div class="foot"><span class="stack">Python · discord.py · Pillow · Claude</span><span class="links2"><a href="https://funsparktv-ai.github.io/mod-applications/" target="_blank" rel="noopener">Apply as mod</a><a href="https://discord.gg/larpscrims" target="_blank" rel="noopener">Join the server<svg class="i"><use href="#i-arrow"/></svg></a></span></div>
         </article>
         <article class="card">
           <div class="kind"><svg class="i"><use href="#i-bot"/></svg>Discord bot</div>
@@ -353,6 +367,21 @@
           <div class="foot"><span class="stack">Python · objection engine</span></div>
         </article>
 
+        <article class="card half">
+          <div class="kind"><svg class="i"><use href="#i-grid"/></svg>Website</div>
+          <h3>Chalk</h3>
+          <p>A study marketplace for Classes 9 to 12: chapter notes, solved past papers, formula sheets and one-to-one tutors.</p>
+          <div class="figs"><div><div class="v mono" data-roll="4">0</div><div class="k">Classes covered</div></div></div>
+          <div class="foot"><span class="stack">JavaScript · HTML</span><a href="https://funsparktv-ai.github.io/chalk/" target="_blank" rel="noopener">Open<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </article>
+        <article class="card half">
+          <div class="kind"><svg class="i"><use href="#i-chat"/></svg>AI tool</div>
+          <h3>Unseen</h3>
+          <p>Paste a message you don't know how to answer and get three replies, friendly, firm and funny, matched to who sent it and what you want.</p>
+          <div class="figs"><div><div class="v mono" data-roll="3">0</div><div class="k">Reply styles</div></div></div>
+          <div class="foot"><span class="stack">Python · Flask · LLM</span><a href="https://github.com/funsparktv-ai/unseen" target="_blank" rel="noopener">Code<svg class="i"><use href="#i-arrow"/></svg></a></div>
+        </article>
+
         <article class="card wide">
           <div class="kind"><svg class="i"><use href="#i-grid"/></svg>Web app</div>
           <h3>Business system for a distributor</h3>
@@ -370,6 +399,22 @@
           <p>Writes, voices and renders anime character breakdowns each month, then posts the ones I approve.</p>
           <div class="foot"><span class="stack">Remotion · Kokoro · SDXL</span><a href="#reels">See how<svg class="i"><use href="#i-arrow"/></svg></a></div>
         </article>
+      </div>
+
+      <div class="more">
+        <h3>More on GitHub</h3>
+        <ul class="morelist">
+          <li><a href="https://funsparktv-ai.github.io/Egoist/" target="_blank" rel="noopener"><span>Egoista</span><span class="sec">Discord bot</span><span class="mono muted">2026</span></a></li>
+          <li><a href="https://funsparktv-ai.github.io/The-Watcher/" target="_blank" rel="noopener"><span>The Watcher</span><span class="sec">Discord bot</span><span class="mono muted">2026</span></a></li>
+          <li><a href="https://funsparktv-ai.github.io/PySphere/" target="_blank" rel="noopener"><span>PySphere</span><span class="sec">Python interpreter in the browser</span><span class="mono muted">2024</span></a></li>
+          <li><a href="https://funsparktv-ai.github.io/BlockHTML/" target="_blank" rel="noopener"><span>BlockHTML</span><span class="sec">Build web pages with code blocks</span><span class="mono muted">2024</span></a></li>
+          <li><a href="https://funsparktv-ai.github.io/nova-chess/" target="_blank" rel="noopener"><span>Nova Chess</span><span class="sec">Chess in the browser</span><span class="mono muted">2024</span></a></li>
+          <li><a href="https://funsparktv-ai.github.io/MapMasterPro/" target="_blank" rel="noopener"><span>MapMasterPro</span><span class="sec">GPS tracking app</span><span class="mono muted">2024</span></a></li>
+          <li><a href="https://funsparktv-ai.github.io/NovaAI/" target="_blank" rel="noopener"><span>Nova AI</span><span class="sec">Chatbot page</span><span class="mono muted">2024</span></a></li>
+          <li><a href="https://funsparktv-ai.github.io/NovaDiscord/" target="_blank" rel="noopener"><span>NovaDiscord</span><span class="sec">Chat app</span><span class="mono muted">2024</span></a></li>
+          <li><a href="https://funsparktv-ai.github.io/GUY/" target="_blank" rel="noopener"><span>GUY bot</span><span class="sec">Discord bot</span><span class="mono muted">2024</span></a></li>
+          <li><a href="https://github.com/funsparktv-ai/My-Projects" target="_blank" rel="noopener"><span>Small Python projects</span><span class="sec">Diary, to-do list, horror game</span><span class="mono muted">2024</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
